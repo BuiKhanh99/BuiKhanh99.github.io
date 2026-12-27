@@ -149,7 +149,7 @@ section { padding-block: 48px; border-bottom: 1px solid var(--line); }
 .sec-head p { margin-top: 12px; color: var(--muted); max-width: 62ch; }
 
 /* case summary cards */
-.case-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+.case-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px; }
 .case-card { position: relative; transition: border-color .15s ease, box-shadow .15s ease; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .case-card h3 { font-size: var(--s-lg); font-weight: 800; font-stretch: 110%; }
 .case-card p { font-size: var(--s-sm); color: var(--muted); }
@@ -505,6 +505,17 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
           </div>
           <div class="card-links"><a href="#cs-03">View bug report →</a></div>
         </article>
+        <article class="case-card">
+          <span class="case-id">CS-04 · AI feature testing</span>
+          <h3>AI outfit photo accepts any image</h3>
+          <p>A photo with no person or clothes should be rejected. The app generated an outfit result anyway.</p>
+          <div class="tri">
+            <div><b>2/2</b><small>Reproduce</small></div>
+            <div class="f"><b>0</b><small>Error shown</small></div>
+            <div><b>6</b><small>Suggested tests</small></div>
+          </div>
+          <div class="card-links"><a href="#cs-04">View bug report →</a></div>
+        </article>
       </div>
 
       <div class="features">
@@ -846,6 +857,101 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             </div>
           </div>
         </details>
+
+        <!-- CS-04 -->
+        <details class="feature" id="cs-04">
+          <summary class="feature-head">
+            <div>
+              <span class="case-id">CS-04 · AI feature testing</span>
+              <h3>AI outfit photo accepts any image</h3>
+              <p class="org-line">AI image generation · real defect I found and reported · AI Xtech · Android</p>
+            </div>
+            <div class="tags"><span class="tag">AI</span><span class="tag">Image generation</span><span class="tag">Input validation</span><span class="tag">Error handling</span></div>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="feature-body">
+            <div>
+              <dl class="fields">
+                <div><dt>Risk</dt><dd>The user gets an outfit that has nothing to do with their photo, and the app presents it as a success. They may stop trusting the feature.</dd></div>
+                <div><dt>Test condition</dt><dd>Upload a photo with no person or clothes to the "Your outfit" feature.</dd></div>
+                <div><dt>My responsibility</dt><dd><ul>
+                  <li>Found and reported the defect.</li>
+                  <li>Wrote the steps, expected and actual results.</li>
+                  <li>Attached the screen evidence to the ticket.</li>
+                  <li>Listed the regression scope for the fix.</li>
+                </ul></dd></div>
+              </dl>
+            </div>
+            <div>
+              <dl class="fields">
+                <div><dt>Expected behavior</dt><dd>The server returns "No clothes found". The user can choose another photo or open the camera.</dd></div>
+                <div><dt>Observed behavior</dt><dd>The app goes from "Creating your photo" to "Your new photo" and shows a generated outfit. No error appears.</dd></div>
+                <div><dt>How I judged an AI result</dt><dd>Generated images change from run to run, so I did not compare pictures. I checked a rule that stays the same: no clothes in the photo means no result.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Investigation evidence</h4>
+            <article class="ticket">
+              <div class="ticket-head">
+                <div class="meta"><span class="pill fail">FAIL</span><span>AI · Your outfit</span><span>·</span><span>Android</span><span>·</span><span>Priority Medium</span><span>·</span><span>Reproduce 2/2</span></div>
+                <h5>[Your Outfit] A photo with no clothes still creates a successful result</h5>
+              </div>
+              <div class="ticket-body">
+                <div>
+                  <h4>Steps to reproduce</h4>
+                  <ol>
+                    <li>In "Your outfit", choose a photo with no person or clothes.</li>
+                    <li>Tap Generate and wait for the server.</li>
+                    <li>Check the screen that follows "Creating your photo".</li>
+                  </ol>
+                  <h4>Result screen</h4>
+                  <figure style="margin: 0;">
+                    <img src="ai-outfit-result.jpg" width="383" height="726" loading="lazy" alt="Your new photo screen: a generated denim outfit, although the uploaded photo shown below it is a page of text" style="display: block; width: min(260px, 100%); height: auto; border: 1px solid var(--line); border-radius: 8px;">
+                    <figcaption class="note" style="margin-top: 10px;">The uploaded photo (small, below) is a page of text, but the app still shows an outfit. I hid the face, blurred the text and removed the status bar.</figcaption>
+                  </figure>
+                </div>
+                <div>
+                  <h4>Expected vs. actual</h4>
+                  <div class="matrix">
+                    <table>
+                      <thead><tr><th>Check</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead>
+                      <tbody>
+                        <tr><td>Error message</td><td>No clothes found</td><td>Not shown</td><td><span class="pill fail">FAIL</span></td></tr>
+                        <tr><td>Next step</td><td>Choose another photo or open camera</td><td>Not offered</td><td><span class="pill fail">FAIL</span></td></tr>
+                        <tr><td>Result screen</td><td>Not opened</td><td>"Your new photo" with an outfit</td><td><span class="pill fail">FAIL</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="note" style="margin-top: 10px;">Taken from my bug ticket. The app's name and internal details are left out.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="verdict"><b>QC assessment</b><p>The photo needs to be checked before a result is shown. After the fix, test valid photos too, so the check does not start rejecting real clothes.</p></div>
+          <div class="block">
+            <div class="ev-head">
+              <div>
+                <h4>Follow-up testing</h4>
+                <p>Regression scope I would run against the fix. These are suggestions and have not been run yet.</p>
+              </div>
+              <span class="pill warn">SUGGESTED · NOT YET RUN</span>
+            </div>
+            <div class="regress">
+              <table>
+                <thead><tr><th>#</th><th>Scenario</th><th>Expected</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>R1</td><td>Same photo with no clothes, after the fix</td><td>"No clothes found" is shown; no result is created</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R2</td><td>From the error, choose another photo with clothes</td><td>The new photo is used and generation works</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R3</td><td>From the error, open the camera</td><td>Camera opens; the new photo is checked by the same rule</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R4</td><td>Clear photo of clothes, worn or laid flat</td><td>Accepted; the fix does not reject valid photos</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R5</td><td>Borderline input: blurry, cropped, or clothes printed on a poster</td><td>Same decision each time, matching the rule agreed with the team</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R6</td><td>Network lost while the server is checking the photo</td><td>Clear error and a way to retry; no false success screen</td><td><span class="pill neutral">Not run</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -939,7 +1045,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
         <table>
           <thead><tr><th>Area</th><th>What I do</th><th>Evidence</th></tr></thead>
           <tbody>
-            <tr><td>Test design &amp; risk analysis</td><td>Requirement analysis, risk-based testing, edge cases, regression scope</td><td><a href="#cs-02">CS-02 · 12-case session</a></td></tr>
+            <tr><td>Test design &amp; risk analysis</td><td>Requirement analysis, risk-based testing, edge cases, regression scope</td><td><a href="#cs-02">CS-02 · 12-case session</a><br><a href="#cs-04">CS-04 · AI input check</a></td></tr>
             <tr><td>Mobile &amp; functional QC</td><td>Android and iOS, UI, state transitions, ads, in-app purchases, multi-device</td><td><a href="#cs-03">CS-03 · bug + recording</a></td></tr>
             <tr><td>Debugging &amp; analytics</td><td>ADB, logcat, Unity Console, Firebase, AppsFlyer, event validation</td><td><a href="#cs-01">CS-01 · QC Tools</a></td></tr>
             <tr><td>QC tooling &amp; AI-assisted testing</td><td>Python and ADB tooling, agent workflows, result review, reporting</td><td><a href="tracking-demo/index.html">Demo · validator + 20 tests</a></td></tr>
@@ -1019,7 +1125,7 @@ function markCards() {
   });
 }
 function openCase(hash, scroll) {
-  if (!/^#cs-0[1-3]$/.test(hash)) return;
+  if (!/^#cs-0[1-4]$/.test(hash)) return;
   var el = document.querySelector(hash);
   if (!el) return;
   cases.forEach(function (d) { d.open = d === el; });
