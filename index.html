@@ -277,12 +277,43 @@ section { padding-block: 48px; border-bottom: 1px solid var(--line); }
 .shots ol li { min-width: 0; }
 .shots ol b { color: var(--ink); font-family: var(--f-mono); font-size: .78rem; margin-right: 4px; }
 .note { font-size: var(--s-sm); color: var(--muted); }
-.tp-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 68px; }
-.tp-box > div { flex: 1 1 420px; min-width: 0; max-width: 78ch; }
-.tp-box h3 { font-size: var(--s-lg); font-weight: 800; font-stretch: 110%; margin-bottom: 6px; }
-.tp-box p { font-size: var(--s-sm); color: var(--muted); }
-.tp-box .btn { flex: none; }
-@media (max-width: 600px) { .tp-box > div { flex-basis: 100%; } }
+.tp-box { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 68px; }
+.tp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px; }
+.tp-head > div { flex: 1 1 420px; min-width: 0; max-width: 78ch; }
+.tp-head h3 { font-size: var(--s-lg); font-weight: 800; font-stretch: 110%; margin-bottom: 6px; }
+.tp-head p { font-size: var(--s-sm); color: var(--muted); }
+.tp-label { padding: 14px 20px 8px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.tp-row { border-top: 1px solid var(--line); }
+.tp-row > summary { display: flex; align-items: center; gap: 4px 12px; min-height: 48px; padding: 10px 20px; cursor: pointer; list-style: none; }
+.tp-row > summary::-webkit-details-marker { display: none; }
+.tp-row > summary::after { content: "+"; flex: none; width: 1rem; text-align: center; font: 600 1.25rem/1 var(--f-mono); color: var(--accent); }
+.tp-row[open] > summary::after { content: "\2212"; }
+.tp-row > summary:hover, .tp-row[open] > summary { background: var(--paper); }
+.tp-row > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tp-name { font-weight: 600; }
+.tp-count { margin-left: auto; text-align: right; font-size: .875rem; color: var(--muted); }
+.tp-plan { padding: 4px 20px 20px; border-top: 1px solid var(--line); }
+.tp-plan h4 { margin: 20px 0 6px; }
+.tp-dl { margin: 0; font-size: var(--s-sm); }
+.tp-dl > div { display: grid; grid-template-columns: 13rem 1fr; gap: 4px 20px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.tp-dl dt { font-weight: 600; }
+.tp-dl dd { margin: 0; min-width: 0; }
+.tp-focus { color: var(--muted); }
+.tc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tc-list > li { padding: 16px 20px; }
+.tc-list > li + li { border-top: 1px solid var(--line); }
+.tc-top { display: flex; align-items: baseline; gap: 10px; }
+.tc-top b { font-weight: 600; min-width: 0; }
+.tc-top .pill { margin-left: auto; flex: none; }
+.tc-id { flex: none; font-family: var(--f-mono); font-size: .8125rem; color: var(--muted); }
+.tc-grid { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 12px 28px; margin-top: 10px; font-size: .9375rem; }
+.tc-grid > div { min-width: 0; }
+.tc-grid h5 { margin: 0 0 4px; font: 600 .8125rem/1.4 var(--f-body); color: var(--muted); }
+.tc-grid ol { margin: 0; padding-left: 1.2em; }
+@media (max-width: 720px) {
+  .tp-head > div { flex-basis: 100%; }
+  .tp-dl > div, .tc-grid { grid-template-columns: 1fr; }
+}
 
 /* bug investigation */
 .ticket { border: 1px solid var(--line); border-left: 4px solid var(--fail); border-radius: 8px; overflow: hidden; }
@@ -419,8 +450,8 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
       <div class="brand">khanh.bui <span>/ qc-engineer</span></div>
       <ul>
         <li><a href="#work">Work</a></li>
-        <li><a href="#process">Process</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#process">Process</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -999,32 +1030,6 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
     </div>
   </section>
 
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">QC process</p>
-        <div>
-          <h2>How I work through a feature</h2>
-          <p>Risk decides what gets tested first. Every step leaves evidence someone else can check.</p>
-        </div>
-      </div>
-      <ol class="steps">
-        <li><span class="n">01</span><h3>Read the risks</h3><p>Find unclear rules, key journeys, money risks and data risks.</p></li>
-        <li><span class="n">02</span><h3>Plan the tests</h3><p>Cover happy paths, errors, limits, state changes, interruptions and recovery.</p></li>
-        <li><span class="n">03</span><h3>Run and record</h3><p>Test on real devices. Keep logs, screenshots and clear steps.</p></li>
-        <li><span class="n">04</span><h3>Check the defects</h3><p>Compare expected and actual results. Confirm the impact, the reproduction rate and the regression scope.</p></li>
-        <li><span class="n">05</span><h3>Give a QC assessment</h3><p>Report the tested scope, open defects, gaps and release risk, so the team can decide.</p></li>
-      </ol>
-      <div class="tp-box" id="test-plan">
-        <div>
-          <h3>Test plan and test cases</h3>
-          <p>A one-page test plan and 40 test cases with steps, covering first open, ads, AI photo, subscription, tracking and low-end phones. Written for a fictional app in my usual checklist format, drafted with AI and reviewed by me. Not run yet.</p>
-        </div>
-        <a class="btn btn-ghost" href="Test-Plan-and-Test-Cases.xlsx" download>Download Excel</a>
-      </div>
-    </div>
-  </section>
-
   <section id="experience">
     <div class="wrap">
       <div class="sec-head">
@@ -1080,6 +1085,287 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">QC process</p>
+        <div>
+          <h2>How I work through a feature</h2>
+          <p>Risk decides what gets tested first. Every step leaves evidence someone else can check.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Read the risks</h3><p>Find unclear rules, key journeys, money risks and data risks.</p></li>
+        <li><span class="n">02</span><h3>Plan the tests</h3><p>Cover happy paths, errors, limits, state changes, interruptions and recovery.</p></li>
+        <li><span class="n">03</span><h3>Run and record</h3><p>Test on real devices. Keep logs, screenshots and clear steps.</p></li>
+        <li><span class="n">04</span><h3>Check the defects</h3><p>Compare expected and actual results. Confirm the impact, the reproduction rate and the regression scope.</p></li>
+        <li><span class="n">05</span><h3>Give a QC assessment</h3><p>Report the tested scope, open defects, gaps and release risk, so the team can decide.</p></li>
+      </ol>
+      <div class="tp-box" id="test-plan">
+        <div class="tp-head">
+          <div>
+            <h3>Test plan and test cases</h3>
+            <p>Written for a fictional app in my usual checklist format, drafted with AI and reviewed by me. Not run yet. Open a row to read it here.</p>
+          </div>
+          <a class="btn btn-ghost" href="Test-Plan-and-Test-Cases.xlsx" download>Download Excel</a>
+        </div>
+        <details class="tp-row">
+          <summary><span class="tp-name">Test plan</span><span class="tp-count">Scope, risks, approach, exit rules</span></summary>
+          <div class="tp-plan">
+            <h4>Overview</h4><dl class="tp-dl">
+            <div><dt>Product</dt><dd>A photo app. The user uploads a photo of clothes and AI creates a new photo with that outfit. The app has ads and a subscription.</dd></div>
+            <div><dt>Goal</dt><dd>Find the problems that lose users, money or data before release, and tell the team clearly what is safe to ship.</dd></div>
+            <div><dt>In scope</dt><dd>First open, language, onboarding, notifications, resume, AI photo, subscription, ads, event tracking, low-end devices.</dd></div>
+            <div><dt>Out of scope</dt><dd>Artistic quality of the AI model, server load testing, security testing, iOS version.</dd></div>
+            </dl>
+            <h4>Risk and test coverage</h4><dl class="tp-dl">
+            <div><dt>Splash and consent</dt><dd>Ad request before consent (policy risk), or the user is stuck on splash. <span class="tp-focus">Focus: Slow or no network, consent order.</span></dd></div>
+            <div><dt>Language</dt><dd>The user cannot read the app or gets the wrong language. <span class="tp-focus">Focus: Unsupported language, text cut off.</span></dd></div>
+            <div><dt>Onboarding</dt><dd>A swipe counts as an ad click, or the user cannot continue. <span class="tp-focus">Focus: Swipe lock, close button, return from ad.</span></dd></div>
+            <div><dt>Permission and notification</dt><dd>The app stops working after a denied permission. Reminders do not show. <span class="tp-focus">Focus: Deny path, phone restart.</span></dd></div>
+            <div><dt>Reopen and resume</dt><dd>Too many ads in a row, or an ad interrupts the user. <span class="tp-focus">Focus: Ad gap, photo picker.</span></dd></div>
+            <div><dt>AI photo</dt><dd>A wrong photo is accepted, or the user pays for one result twice. <span class="tp-focus">Focus: Invalid input, network loss, repeat taps.</span></dd></div>
+            <div><dt>Subscription</dt><dd>The user is charged but does not get premium. <span class="tp-focus">Focus: Network loss, restore.</span></dd></div>
+            <div><dt>Event tracking</dt><dd>The team makes decisions from wrong data. <span class="tp-focus">Focus: Order, duplicates, parameters.</span></dd></div>
+            <div><dt>Performance and devices</dt><dd>Crash or slow start on low-end phones. <span class="tp-focus">Focus: 2 GB and 4 GB RAM phones.</span></dd></div>
+            </dl>
+            <h4>Approach</h4><dl class="tp-dl">
+            <div><dt>Order</dt><dd>Run High cases first, then Medium and Low. Start with a short smoke test: install, first open, one AI photo, one test purchase.</dd></div>
+            <div><dt>Test types</dt><dd>Functional, UI, interruption (network, background, restart), ads, in-app purchase, event tracking, performance on low-end phones.</dd></div>
+            <div><dt>How to judge an AI result</dt><dd>AI results change from run to run, so pictures are not compared. A result passes when it follows fixed rules: one person, same clothing type and main colour, no missing or extra limbs. Run each AI case 3 times.</dd></div>
+            <div><dt>Evidence</dt><dd>Screenshot or video for UI, log file for ads and events. Every failed case has a bug link.</dd></div>
+            <div><dt>Retest and regression</dt><dd>Retest each fix on the new build with the same steps. Then run the High cases of the same area again.</dd></div>
+            </dl>
+            <h4>Environment and data</h4><dl class="tp-dl">
+            <div><dt>Devices</dt><dd>At least 4 Android phones: 2 GB RAM, 4 GB RAM, one recent phone, one phone from another brand. Android 10 to 16. Write the model and OS version in the test case tab.</dd></div>
+            <div><dt>Tools</dt><dd>ADB and logcat, analytics debug view, proxy to block or slow the network, spreadsheet for test cases, Jira for bugs.</dd></div>
+            <div><dt>Test data</dt><dd>Photos: flat shirt, person, page of text, 9.9 MB and 10.1 MB files. Store test accounts: one new, one with an active subscription.</dd></div>
+            <div><dt>Assumed settings</dt><dd>Splash ad timeout 20 s. Gap between full-screen ads 30 s. Daily reminder 09:00. Photo limit 10 MB. Cold start target 5 s on 2 GB RAM.</dd></div>
+            </dl>
+            <h4>Start, stop and report</h4><dl class="tp-dl">
+            <div><dt>Start when</dt><dd>The build installs, the test server and test ads work, requirements and event spec are reviewed.</dd></div>
+            <div><dt>Pause when</dt><dd>The app crashes on first open, or the test server is down for more than half a day.</dd></div>
+            <div><dt>Finish when</dt><dd>All High cases are run. No Critical or High bug is open. Medium bugs are reviewed with the team.</dd></div>
+            <div><dt>Bug severity</dt><dd>Critical: crash, data or money loss.<br>High: main feature or ad policy problem, no workaround.<br>Medium: feature problem with a workaround.<br>Low: text or layout.</dd></div>
+            <div><dt>Report</dt><dd>Daily: cases run, new bugs, blockers. At the end: pass rate, open bugs, remaining risks and a clear recommendation to ship or not.</dd></div>
+            </dl>
+            <h4>Schedule (3 working days, assumed)</h4><dl class="tp-dl">
+            <div><dt>Day 1</dt><dd>Review requirements, prepare devices and data, smoke test, High cases.</dd></div>
+            <div><dt>Day 2</dt><dd>Medium and Low cases, event tracking, low-end phones.</dd></div>
+            <div><dt>Day 3</dt><dd>Retest fixes, regression on High cases, final report.</dd></div>
+            </dl>
+          </div>
+        </details>
+        <p class="tp-label">Test cases · 40</p>
+          <details class="tp-row">
+            <summary><span class="tp-name">Splash and consent</span><span class="tp-count">6 cases · 4 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_01</span><b>Splash screen layout</b><span class="pill neutral">Low</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>First install</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Compare the splash screen with the design</li></ol></div><div><h5>Expected result</h5><p>Logo, progress bar and ad notice match the design.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_02</span><b>Consent form shows before any ad request</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Test device set to a region that needs consent. Log viewer open.</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Wait for the consent form, do not answer yet</li><li>Check the log for ad requests</li><li>Accept the form and check the log again</li></ol></div><div><h5>Expected result</h5><p>No ad request before the answer. Requests start only after consent is given.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_03</span><b>Splash ad loads in time</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Normal network.</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Wait for the splash ad</li><li>Close the ad</li></ol></div><div><h5>Expected result</h5><p>The ad shows once. After closing it, the user is already on the next screen.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_04</span><b>Splash ad is too slow</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Network limited to a slow profile. Timeout: 20 s (assumed).</p></div><div><h5>Steps</h5><ol><li>Open the app and start a timer</li><li>Wait until the splash screen closes</li></ol></div><div><h5>Expected result</h5><p>At 20 s the app goes to the next screen without an ad. The user is not stuck.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_05</span><b>Open the app with no network</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Airplane mode on</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Read the message</li><li>Turn the network back on</li></ol></div><div><h5>Expected result</h5><p>A &quot;No internet&quot; message shows and the app stays on splash. It continues by itself when the network is back.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_06</span><b>Remote config cannot be loaded</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Config host blocked by a proxy.</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Go through to Home</li></ol></div><div><h5>Expected result</h5><p>The app uses the default config in the build. No crash and no blank screen.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Language</span><span class="tp-count">4 cases · 1 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_07</span><b>Continue without choosing a language</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Run once with a supported phone language and once with an unsupported one.</p></div><div><h5>Steps</h5><ol><li>Go to the Language screen</li><li>Tap Continue without choosing</li></ol></div><div><h5>Expected result</h5><p>Supported: the phone language is used. Not supported: English is used.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_08</span><b>Choose a language</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data</p></div><div><h5>Steps</h5><ol><li>Choose Vietnamese</li><li>Tap Continue</li><li>Go through to Home</li></ol></div><div><h5>Expected result</h5><p>All screens are in Vietnamese. No text is cut off or left in English.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_09</span><b>Press Back on the Language screen</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data</p></div><div><h5>Steps</h5><ol><li>Go to the Language screen</li><li>Press Back, then repeat with the back gesture</li></ol></div><div><h5>Expected result</h5><p>A confirm popup shows both times. The app does not close by itself.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_10</span><b>Change the language later</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>First open is finished</p></div><div><h5>Steps</h5><ol><li>Open Settings &gt; Language</li><li>Choose another language</li><li>Close and reopen the app</li></ol></div><div><h5>Expected result</h5><p>The new language is applied right away and is kept after reopening.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Onboarding</span><span class="tp-count">5 cases · 2 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_11</span><b>Swipe through onboarding quickly</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data</p></div><div><h5>Steps</h5><ol><li>Go to onboarding page 1</li><li>Swipe quickly to the last page</li></ol></div><div><h5>Expected result</h5><p>No blank page or empty ad frame. Page order is correct.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_12</span><b>Swipe on a full-screen ad page with swipe lock on</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Swipe lock on in config. Full-screen ad is showing.</p></div><div><h5>Steps</h5><ol><li>Swipe left and right on the ad before the countdown ends</li><li>Check the screen and the log</li></ol></div><div><h5>Expected result</h5><p>Nothing happens. No ad click is logged and the store does not open.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_13</span><b>Close button on a full-screen ad page</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Full-screen ad is showing</p></div><div><h5>Steps</h5><ol><li>Wait for the countdown to end</li><li>Tap the X button</li></ol></div><div><h5>Expected result</h5><p>X shows when the countdown ends, is easy to tap and goes to the next page. It does not open the ad.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_14</span><b>Open an ad and return</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Onboarding page with an ad</p></div><div><h5>Steps</h5><ol><li>Tap the ad</li><li>Press Back to return to the app</li></ol></div><div><h5>Expected result</h5><p>The user returns to the same onboarding page. The app does not restart.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_15</span><b>Close the app during onboarding</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data</p></div><div><h5>Steps</h5><ol><li>Go to onboarding page 2</li><li>Close the app from recent apps</li><li>Open the app again</li></ol></div><div><h5>Expected result</h5><p>Onboarding is shown again and can be finished. No crash.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Permission and notification</span><span class="tp-count">6 cases · 3 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_16</span><b>Allow notification permission</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Android 13 or later.</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Tap Allow in the system dialog</li></ol></div><div><h5>Expected result</h5><p>The dialog shows once, after consent. The app continues.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_17</span><b>Deny notification permission</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Android 13 or later.</p></div><div><h5>Steps</h5><ol><li>Open the app</li><li>Tap Don&#x27;t allow</li><li>Use the main feature</li></ol></div><div><h5>Expected result</h5><p>The app still works. It does not ask again on every open.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_18</span><b>Daily reminder</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Permission allowed. Reminder time: 09:00 (assumed).</p></div><div><h5>Steps</h5><ol><li>Set the phone time to 08:58</li><li>Lock the phone and wait until 09:01</li></ol></div><div><h5>Expected result</h5><p>One reminder shows at 09:00. The text is in the app language.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_19</span><b>Reminder after restarting the phone</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>A reminder is already scheduled</p></div><div><h5>Steps</h5><ol><li>Restart the phone, do not open the app</li><li>Wait for the reminder time</li></ol></div><div><h5>Expected result</h5><p>The reminder still shows on time.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_20</span><b>Open a feature from a notification</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Run 3 times: app open, app in background, app closed</p></div><div><h5>Steps</h5><ol><li>Tap the notification</li></ol></div><div><h5>Expected result</h5><p>The correct feature opens in all 3 states. Back goes to Home.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_21</span><b>Notification in dark and light mode</b><span class="pill neutral">Low</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>A notification is showing</p></div><div><h5>Steps</h5><ol><li>Check it in light mode</li><li>Switch to dark mode and check again</li></ol></div><div><h5>Expected result</h5><p>Text, icon and buttons are readable in both modes.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Reopen and resume</span><span class="tp-count">3 cases · 1 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_22</span><b>Return from background</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>App on Home</p></div><div><h5>Steps</h5><ol><li>Press Home on the phone</li><li>Wait 10 seconds</li><li>Open the app again</li></ol></div><div><h5>Expected result</h5><p>The user returns to the same screen. A resume ad, if any, covers the whole screen and closes normally.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_23</span><b>Leave and return many times</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>App on Home. Minimum gap between full-screen ads: 30 s (assumed).</p></div><div><h5>Steps</h5><ol><li>Leave and return 5 times within 30 seconds</li><li>Count the full-screen ads</li></ol></div><div><h5>Expected result</h5><p>At most 1 full-screen ad. No two ads in a row.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_24</span><b>Return from the photo picker</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>AI photo screen open</p></div><div><h5>Steps</h5><ol><li>Tap Choose photo</li><li>Pick a photo</li></ol></div><div><h5>Expected result</h5><p>The user returns with the photo selected. No resume ad interrupts this step.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">AI photo</span><span class="tp-count">7 cases · 5 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_25</span><b>Clear photo of clothes</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Photo: one shirt laid flat, good light</p></div><div><h5>Steps</h5><ol><li>Choose the photo</li><li>Tap Generate</li><li>Repeat 3 times</li></ol></div><div><h5>Expected result</h5><p>A result is created every time. Clothing type and main colour are kept.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_26</span><b>Photo with no clothes</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Photo: a page of text</p></div><div><h5>Steps</h5><ol><li>Choose the photo</li><li>Tap Generate</li></ol></div><div><h5>Expected result</h5><p>&quot;No clothes found&quot; shows and no result is created. The user can choose another photo or open the camera.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_27</span><b>Choose another photo after an error</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>The &quot;No clothes found&quot; message is showing</p></div><div><h5>Steps</h5><ol><li>Tap Choose another photo</li><li>Pick a valid photo</li><li>Tap Generate</li></ol></div><div><h5>Expected result</h5><p>The new photo is used, not the old one. A result is created.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_28</span><b>File size limit</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Two photos: 9.9 MB and 10.1 MB. Limit: 10 MB (assumed).</p></div><div><h5>Steps</h5><ol><li>Upload the 9.9 MB photo</li><li>Upload the 10.1 MB photo</li></ol></div><div><h5>Expected result</h5><p>9.9 MB is accepted. 10.1 MB shows a size message before the upload starts.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_29</span><b>Tap Generate many times</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Valid photo selected. Log viewer open.</p></div><div><h5>Steps</h5><ol><li>Tap Generate 5 times quickly</li><li>Check the log and the result list</li></ol></div><div><h5>Expected result</h5><p>Only one request is sent and one result is created.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_30</span><b>Lose the network while generating</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Valid photo selected</p></div><div><h5>Steps</h5><ol><li>Tap Generate</li><li>Turn on airplane mode while loading</li><li>Turn the network back on</li><li>Tap Retry</li></ol></div><div><h5>Expected result</h5><p>A clear error with Retry shows. Retry works and the photo is still selected.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_31</span><b>Save the result</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>A result is showing</p></div><div><h5>Steps</h5><ol><li>Tap Save</li><li>Open the phone gallery</li></ol></div><div><h5>Expected result</h5><p>One image is saved at full size and opens correctly.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Subscription</span><span class="tp-count">4 cases · 3 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_32</span><b>Buy a subscription</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Test account, not subscribed</p></div><div><h5>Steps</h5><ol><li>Open the subscription screen</li><li>Choose a plan and confirm with the test card</li><li>Go back to Home</li></ol></div><div><h5>Expected result</h5><p>Premium is active right away and ads are gone. Price and period match the store dialog.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_33</span><b>Cancel the payment dialog</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Test account, not subscribed</p></div><div><h5>Steps</h5><ol><li>Choose a plan</li><li>Close the store dialog</li></ol></div><div><h5>Expected result</h5><p>No charge and premium stays off. The user can try again.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_34</span><b>Lose the network during payment</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Test account, not subscribed</p></div><div><h5>Steps</h5><ol><li>Choose a plan and confirm</li><li>Turn off the network right away</li><li>Turn it back on and reopen the app</li></ol></div><div><h5>Expected result</h5><p>Charged once at most. If the payment went through, premium is active after reopening.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_35</span><b>Restore a purchase</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Account with an active subscription. App reinstalled.</p></div><div><h5>Steps</h5><ol><li>Open the subscription screen</li><li>Tap Restore</li></ol></div><div><h5>Expected result</h5><p>Premium is active again without a new charge.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Event tracking</span><span class="tp-count">2 cases · 1 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_36</span><b>First open events are in order</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Log viewer open. Event spec ready.</p></div><div><h5>Steps</h5><ol><li>Go from splash to Home</li><li>Export the log</li><li>Compare it with the event spec</li></ol></div><div><h5>Expected result</h5><p>Every screen has its event, in the right order, with no missing or duplicate event.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_37</span><b>Event parameters are correct</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Log viewer open. Event spec ready.</p></div><div><h5>Steps</h5><ol><li>Open the AI photo screen</li><li>Generate one result</li><li>Check the parameters of each event</li></ol></div><div><h5>Expected result</h5><p>Names, value types and values match the spec. No parameter is empty.</p></div></div>
+              </li>
+            </ol>
+          </details>
+          <details class="tp-row">
+            <summary><span class="tp-name">Performance and devices</span><span class="tp-count">3 cases · 2 High</span></summary>
+            <ol class="tc-list">
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_38</span><b>Cold start on a low-end phone</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Phone with 2 GB RAM. App closed.</p></div><div><h5>Steps</h5><ol><li>Open the app and measure the time to the first screen</li><li>Repeat 5 times and take the average</li></ol></div><div><h5>Expected result</h5><p>Average is 5 s or less (assumed target). No ANR.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_39</span><b>Use the app for 15 minutes on a low-end phone</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Phones with 2 GB and 4 GB RAM</p></div><div><h5>Steps</h5><ol><li>Repeat: choose a photo, generate, save</li><li>Record memory and FPS</li><li>Continue for 15 minutes</li></ol></div><div><h5>Expected result</h5><p>No crash or ANR. Memory does not keep growing after each round.</p></div></div>
+              </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_40</span><b>Small and large screens</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>One small phone and one large phone. Largest font size.</p></div><div><h5>Steps</h5><ol><li>Open each main screen</li><li>Check text, buttons and ads</li></ol></div><div><h5>Expected result</h5><p>No text is cut off. Buttons are not covered by ads or the navigation bar.</p></div></div>
+              </li>
+            </ol>
+          </details>
+      </div>
     </div>
   </section>
 
