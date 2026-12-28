@@ -277,6 +277,12 @@ section { padding-block: 48px; border-bottom: 1px solid var(--line); }
 .shots ol li { min-width: 0; }
 .shots ol b { color: var(--ink); font-family: var(--f-mono); font-size: .78rem; margin-right: 4px; }
 .note { font-size: var(--s-sm); color: var(--muted); }
+.tp-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 68px; }
+.tp-box > div { flex: 1 1 420px; min-width: 0; max-width: 78ch; }
+.tp-box h3 { font-size: var(--s-lg); font-weight: 800; font-stretch: 110%; margin-bottom: 6px; }
+.tp-box p { font-size: var(--s-sm); color: var(--muted); }
+.tp-box .btn { flex: none; }
+@media (max-width: 600px) { .tp-box > div { flex-basis: 100%; } }
 
 /* bug investigation */
 .ticket { border: 1px solid var(--line); border-left: 4px solid var(--fail); border-radius: 8px; overflow: hidden; }
@@ -1009,6 +1015,13 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
         <li><span class="n">04</span><h3>Check the defects</h3><p>Compare expected and actual results. Confirm the impact, the reproduction rate and the regression scope.</p></li>
         <li><span class="n">05</span><h3>Give a QC assessment</h3><p>Report the tested scope, open defects, gaps and release risk, so the team can decide.</p></li>
       </ol>
+      <div class="tp-box" id="test-plan">
+        <div>
+          <h3>Test plan and test cases</h3>
+          <p>A one-page test plan and 40 test cases with steps, covering first open, ads, AI photo, subscription, tracking and low-end phones. Written for a fictional app in my usual checklist format, drafted with AI and reviewed by me. Not run yet.</p>
+        </div>
+        <a class="btn btn-ghost" href="Test-Plan-and-Test-Cases.xlsx" download>Download Excel</a>
+      </div>
     </div>
   </section>
 
