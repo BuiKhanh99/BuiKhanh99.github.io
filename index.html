@@ -308,6 +308,10 @@ section { padding-block: 48px; border-bottom: 1px solid var(--line); }
 .regress th { font-family: var(--f-mono); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .regress td:first-child { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); width: 2.5rem; }
 .regress td:last-child { width: 7rem; }
+.retest table { min-width: 0; table-layout: fixed; }
+.retest th:first-child, .retest td:first-child { width: 37%; }
+.retest td:last-child { width: auto; }
+.retest .pill { display: table; margin-bottom: 6px; }
 
 /* process */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
@@ -479,7 +483,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
           <div class="tri">
             <div><b>90</b><small>Cases in one task</small></div>
             <div><b>323</b><small>Tracking spec rows</small></div>
-            <div><b>10</b><small>Rows reached</small></div>
+            <div><b>20</b><small>Unit tests in demo</small></div>
           </div>
           <div class="card-links"><a href="#cs-01">View evidence →</a><a href="tracking-demo/index.html">Public demo →</a></div>
         </article>
@@ -501,7 +505,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
           <div class="tri">
             <div><b>100%</b><small>Reproduce</small></div>
             <div class="f"><b>61 → 0</b><small>Balance</small></div>
-            <div><b>6</b><small>Suggested tests</small></div>
+            <div class="p"><b>PASS</b><small>Retest after fix</small></div>
           </div>
           <div class="card-links"><a href="#cs-03">View bug report →</a></div>
         </article>
@@ -512,7 +516,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
           <div class="tri">
             <div><b>2/2</b><small>Reproduce</small></div>
             <div class="f"><b>0</b><small>Error shown</small></div>
-            <div><b>6</b><small>Suggested tests</small></div>
+            <div class="p"><b>PASS</b><small>Retest after fix</small></div>
           </div>
           <div class="card-links"><a href="#cs-04">View bug report →</a></div>
         </article>
@@ -833,12 +837,30 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
               </div>
             </article>
           </div>
-          <div class="verdict"><b>QC assessment</b><p>Users who delete an account lose coins they earned. Fix it, then run the regression cases below before closing the bug.</p></div>
+          <div class="block">
+            <div class="ev-head">
+              <div>
+                <h4>Retest after the fix</h4>
+                <p>I ran the same steps again on the fixed build.</p>
+              </div>
+              <span class="pill pass">FAIL → PASS</span>
+            </div>
+            <div class="regress retest">
+              <table>
+                <thead><tr><th>Check</th><th>Before the fix</th><th>After the fix</th></tr></thead>
+                <tbody>
+                  <tr><td>earned_coin</td><td><span class="pill fail">FAIL</span> Deleted with the account</td><td><span class="pill pass">PASS</span> Kept on the device</td></tr>
+                  <tr><td>coin_initial on re-login</td><td><span class="pill fail">FAIL</span> Granted again</td><td><span class="pill pass">PASS</span> Not granted again</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="verdict"><b>QC assessment</b><p>Users who deleted an account lost coins they had earned. The fix passed my retest. The wider cases below would show whether purchased coins, restart and restore still behave.</p></div>
           <div class="block">
             <div class="ev-head">
               <div>
                 <h4>Follow-up testing</h4>
-                <p>Regression scope I would run against the fix. These are suggestions and have not been run yet.</p>
+                <p>Wider regression cases beyond the retest above. These are suggestions and have not been run yet.</p>
               </div>
               <span class="pill warn">SUGGESTED · NOT YET RUN</span>
             </div>
@@ -846,12 +868,11 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
               <table>
                 <thead><tr><th>#</th><th>Scenario</th><th>Expected</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr><td>R1</td><td>Delete an account that holds only earned coins</td><td>Earned coins stay on the device</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R2</td><td>Delete an account that holds only purchased coins</td><td>Purchased coins removed; no other balance changes</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R3</td><td>Delete an account that holds both</td><td>Purchased removed, earned kept</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R4</td><td>Delete, restart the app, then log in again</td><td>Earned balance survives the restart; no extra grant</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R5</td><td>Log in again after deletion, repeat twice</td><td>Initial coin amount is never granted a second time</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R6</td><td>Same flows with Restore config = true</td><td>Balances follow the spec for restore; no duplicate or unintended restoration</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R1</td><td>Delete an account that holds only purchased coins</td><td>Purchased coins removed; no other balance changes</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R2</td><td>Delete an account that holds both</td><td>Purchased removed, earned kept</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R3</td><td>Delete, restart the app, then log in again</td><td>Earned balance survives the restart; no extra grant</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R4</td><td>Log in again after deletion, repeat twice</td><td>Initial coin amount is never granted a second time</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R5</td><td>Same flows with Restore config = true</td><td>Balances follow the spec for restore; no duplicate or unintended restoration</td><td><span class="pill neutral">Not run</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -928,12 +949,29 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
               </div>
             </article>
           </div>
-          <div class="verdict"><b>QC assessment</b><p>The photo needs to be checked before a result is shown. After the fix, test valid photos too, so the check does not start rejecting real clothes.</p></div>
+          <div class="block">
+            <div class="ev-head">
+              <div>
+                <h4>Retest after the fix</h4>
+                <p>I ran the same steps again on the fixed build.</p>
+              </div>
+              <span class="pill pass">FAIL → PASS</span>
+            </div>
+            <div class="regress retest">
+              <table>
+                <thead><tr><th>Check</th><th>Before the fix</th><th>After the fix</th></tr></thead>
+                <tbody>
+                  <tr><td>Photo with no clothes</td><td><span class="pill fail">FAIL</span> Result created, no error</td><td><span class="pill pass">PASS</span> "No clothes found", no result</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="verdict"><b>QC assessment</b><p>The app showed a success for a photo it could not use. The fix passed my retest. The wider cases below would show whether valid photos are still accepted.</p></div>
           <div class="block">
             <div class="ev-head">
               <div>
                 <h4>Follow-up testing</h4>
-                <p>Regression scope I would run against the fix. These are suggestions and have not been run yet.</p>
+                <p>Wider regression cases beyond the retest above. These are suggestions and have not been run yet.</p>
               </div>
               <span class="pill warn">SUGGESTED · NOT YET RUN</span>
             </div>
@@ -941,12 +979,11 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
               <table>
                 <thead><tr><th>#</th><th>Scenario</th><th>Expected</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr><td>R1</td><td>Same photo with no clothes, after the fix</td><td>"No clothes found" is shown; no result is created</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R2</td><td>From the error, choose another photo with clothes</td><td>The new photo is used and generation works</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R3</td><td>From the error, open the camera</td><td>Camera opens; the new photo is checked by the same rule</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R4</td><td>Clear photo of clothes, worn or laid flat</td><td>Accepted; the fix does not reject valid photos</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R5</td><td>Borderline input: blurry, cropped, or clothes printed on a poster</td><td>Same decision each time, matching the rule agreed with the team</td><td><span class="pill neutral">Not run</span></td></tr>
-                  <tr><td>R6</td><td>Network lost while the server is checking the photo</td><td>Clear error and a way to retry; no false success screen</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R1</td><td>From the error, choose another photo with clothes</td><td>The new photo is used and generation works</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R2</td><td>From the error, open the camera</td><td>Camera opens; the new photo is checked by the same rule</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R3</td><td>Clear photo of clothes, worn or laid flat</td><td>Accepted; the fix does not reject valid photos</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R4</td><td>Borderline input: blurry, cropped, or clothes printed on a poster</td><td>Same decision each time, matching the rule agreed with the team</td><td><span class="pill neutral">Not run</span></td></tr>
+                  <tr><td>R5</td><td>Network lost while the server is checking the photo</td><td>Clear error and a way to retry; no false success screen</td><td><span class="pill neutral">Not run</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -989,7 +1026,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <p class="org"><a href="https://xtech.ai.vn/" target="_blank" rel="noopener">AI Xtech</a> · Global mobile apps with millions of active users</p>
             <p class="org"><b>15+ Android apps</b> across AI photo, home design, astrology, documents, translation, short video and utilities, including <a href="https://play.google.com/store/apps/details?id=com.ai.photo.editor.collage.retouch" target="_blank" rel="noopener">Snaptou: AI Photo Editor</a> · <a href="https://play.google.com/store/apps/details?id=com.room.ai.planner.design" target="_blank" rel="noopener">NestAI: AI Home, Room Planner</a></p>
             <ul>
-              <li>Reported 400+ bugs across 30+ builds since August 2026.</li>
+              <li>Reported 400+ bugs across 30+ builds since August 2026, including 4 Critical and 10 High.</li>
               <li>Design risk-based tests for tracking, ads, subscriptions and in-app purchases.</li>
               <li>Test AI features (image generation, translation) and localization; re-check APIs with existing test scripts.</li>
               <li>Validate events against tracking specs and investigate defects with device logs and evidence.</li>
