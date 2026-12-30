@@ -494,8 +494,8 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
   <div class="wrap">
     <dl>
       <div><dt>3+</dt><dd>years in software QC</dd></div>
-      <div><dt>15+</dt><dd>mobile apps tested at AI Xtech</dd></div>
-      <div><dt>400+</dt><dd>bugs reported at AI Xtech</dd></div>
+      <div><dt>15+</dt><dd>mobile apps tested at AI XTECH</dd></div>
+      <div><dt>400+</dt><dd>bugs reported at AI XTECH</dd></div>
       <div><dt>3</dt><dd>platforms: Android, iOS, PC</dd></div>
     </dl>
   </div>
@@ -509,6 +509,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
         <div>
           <h2>Evidence before claims</h2>
           <p>Open a case to see the risk, scope, result and evidence. Internal names are generalized and account details are blurred.</p>
+          <p style="margin-top: 8px;">For test design, see my <a href="#test-plan">sample test plan and 41 test cases</a>.</p>
         </div>
       </div>
 
@@ -527,7 +528,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
         <article class="case-card">
           <span class="case-id">CS-02 · AI-assisted execution</span>
           <h3>Native ad onboarding test</h3>
-          <p>Native ad pooling across onboarding on Android. An AI agent ran the device steps with my test skills; I set the scope and reviewed the results.</p>
+          <p>Native ad pooling across onboarding on Android. An AI agent ran the device steps with my test skills; I set the scope and reviewed the results. The failed case passed after the fix.</p>
           <div class="tri">
             <div><b>12</b><small>Cases</small></div>
             <div class="p"><b>11</b><small>Pass</small></div>
@@ -566,7 +567,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <div>
               <span class="case-id">CS-01 · QC tooling</span>
               <h3>QC Tools</h3>
-              <p class="org-line">Internal tool I built · Test task and Tracking · AI Xtech</p>
+              <p class="org-line">Internal tool I built · Test task and Tracking · AI XTECH</p>
             </div>
             <div class="tags"><span class="tag">Python</span><span class="tag">ADB</span><span class="tag">logcat</span><span class="tag">Lark</span><span class="tag">Claude Code</span></div>
             <span class="toggle" aria-hidden="true"></span>
@@ -654,7 +655,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <div>
               <span class="case-id">CS-02 · AI-assisted execution</span>
               <h3>Native ad onboarding test</h3>
-              <p class="org-line">Android ads · AI-assisted execution with my test skills · AI Xtech</p>
+              <p class="org-line">Android ads · AI-assisted execution with my test skills · AI XTECH</p>
             </div>
             <div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">ADB</span><span class="tag">logcat</span></div>
             <span class="toggle" aria-hidden="true"></span>
@@ -768,7 +769,25 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
               </ol>
             </figure>
           </div>
-          <div class="verdict"><b>QC assessment</b><p>Fix before swipe lock is enabled. A locked swipe must not create an ad click.</p></div>
+          <div class="block">
+            <div class="ev-head">
+              <div>
+                <h4>Retest after the fix</h4>
+                <p>Case 10 was run again with the same steps on the fixed build.</p>
+              </div>
+              <span class="pill pass">FAIL → PASS</span>
+            </div>
+            <div class="regress retest">
+              <table>
+                <thead><tr><th>Check</th><th>Before the fix</th><th>After the fix</th></tr></thead>
+                <tbody>
+                  <tr><td>Swipe on the ad, swipe lock on</td><td><span class="pill fail">FAIL</span> Counted as an ad click</td><td><span class="pill pass">PASS</span> No ad click</td></tr>
+                  <tr><td>Screen after the swipe</td><td><span class="pill fail">FAIL</span> Play Store opened</td><td><span class="pill pass">PASS</span> Play Store does not open</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="verdict"><b>QC assessment</b><p>A locked swipe must not create an ad click, because unintended clicks are an AdMob policy risk. The fix passed the retest. The retest covers case 10 only, not the edge case with the X button.</p></div>
           <div class="pair">
             <div>
               <h4>QC analysis</h4>
@@ -790,7 +809,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <div>
               <span class="case-id">CS-03 · Bug investigation</span>
               <h3>Coins lost after account deletion</h3>
-              <p class="org-line">IAP data integrity · real defect I found and reported · AI Xtech · Android v1.1.2</p>
+              <p class="org-line">IAP data integrity · real defect I found and reported · AI XTECH · Android v1.1.2</p>
             </div>
             <div class="tags"><span class="tag">IAP</span><span class="tag">State</span><span class="tag">Remote Config</span><span class="tag">Data integrity</span></div>
             <span class="toggle" aria-hidden="true"></span>
@@ -922,7 +941,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <div>
               <span class="case-id">CS-04 · AI feature testing</span>
               <h3>AI outfit photo accepts any image</h3>
-              <p class="org-line">AI image generation · real defect I found and reported · AI Xtech · Android</p>
+              <p class="org-line">AI image generation · real defect I found and reported · AI XTECH · Android</p>
             </div>
             <div class="tags"><span class="tag">AI</span><span class="tag">Image generation</span><span class="tag">Input validation</span><span class="tag">Error handling</span></div>
             <span class="toggle" aria-hidden="true"></span>
@@ -1041,7 +1060,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
           <div><span class="when">Aug 2026 → Present</span><br><span class="pill pass now">CURRENT</span></div>
           <div>
             <h3>QC Engineer</h3>
-            <p class="org"><a href="https://xtech.ai.vn/" target="_blank" rel="noopener">AI Xtech</a> · Global mobile apps with millions of active users</p>
+            <p class="org"><a href="https://xtech.ai.vn/" target="_blank" rel="noopener">AI XTECH</a> · Global mobile apps with millions of active users</p>
             <p class="org"><b>15+ Android apps</b> across AI photo, home design, astrology, documents, translation, short video and utilities, including <a href="https://play.google.com/store/apps/details?id=com.ai.photo.editor.collage.retouch" target="_blank" rel="noopener">Snaptou: AI Photo Editor</a> · <a href="https://play.google.com/store/apps/details?id=com.room.ai.planner.design" target="_blank" rel="noopener">NestAI: AI Home, Room Planner</a></p>
             <ul>
               <li>Reported 400+ bugs across 30+ builds since August 2026, including 4 Critical and 10 High.</li>
@@ -1127,7 +1146,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <div><dt>Onboarding</dt><dd>A swipe counts as an ad click, or the user cannot continue. <span class="tp-focus">Focus: Swipe lock, close button, return from ad.</span></dd></div>
             <div><dt>Permission and notification</dt><dd>The app stops working after a denied permission. Reminders do not show. <span class="tp-focus">Focus: Deny path, phone restart.</span></dd></div>
             <div><dt>Reopen and resume</dt><dd>Too many ads in a row, or an ad interrupts the user. <span class="tp-focus">Focus: Ad gap, photo picker.</span></dd></div>
-            <div><dt>AI photo</dt><dd>A wrong photo is accepted, or the user pays for one result twice. <span class="tp-focus">Focus: Invalid input, network loss, repeat taps.</span></dd></div>
+            <div><dt>AI photo</dt><dd>A wrong photo is accepted, the user pays for one result twice, or sees another user's photo. <span class="tp-focus">Focus: Invalid input, network loss, repeat taps, privacy.</span></dd></div>
             <div><dt>Subscription</dt><dd>The user is charged but does not get premium. <span class="tp-focus">Focus: Network loss, restore.</span></dd></div>
             <div><dt>Event tracking</dt><dd>The team makes decisions from wrong data. <span class="tp-focus">Focus: Order, duplicates, parameters.</span></dd></div>
             <div><dt>Performance and devices</dt><dd>Crash or slow start on low-end phones. <span class="tp-focus">Focus: 2 GB and 4 GB RAM phones.</span></dd></div>
@@ -1159,7 +1178,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             </dl>
           </div>
         </details>
-        <p class="tp-label">Test cases · 40</p>
+        <p class="tp-label">Test cases · 41</p>
           <details class="tp-row">
             <summary><span class="tp-name">Splash and consent</span><span class="tp-count">6 cases · 4 High</span></summary>
             <ol class="tc-list">
@@ -1282,7 +1301,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             </ol>
           </details>
           <details class="tp-row">
-            <summary><span class="tp-name">AI photo</span><span class="tp-count">7 cases · 5 High</span></summary>
+            <summary><span class="tp-name">AI photo</span><span class="tp-count">8 cases · 6 High</span></summary>
             <ol class="tc-list">
               <li>
                 <div class="tc-top"><span class="tc-id">TC_25</span><b>Clear photo of clothes</b><span class="pill warn">High</span></div>
@@ -1312,25 +1331,29 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
                 <div class="tc-top"><span class="tc-id">TC_31</span><b>Save the result</b><span class="pill neutral">Medium</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>A result is showing</p></div><div><h5>Steps</h5><ol><li>Tap Save</li><li>Open the phone gallery</li></ol></div><div><h5>Expected result</h5><p>One image is saved at full size and opens correctly.</p></div></div>
               </li>
+              <li>
+                <div class="tc-top"><span class="tc-id">TC_32</span><b>Each user sees only their own photo</b><span class="pill warn">High</span></div>
+                <div class="tc-grid"><div><h5>Pre-condition</h5><p>Two phones, a different photo on each</p></div><div><h5>Steps</h5><ol><li>Tap Generate on both phones at the same time</li><li>Compare each result with the photo that was uploaded</li><li>Open the result list on both phones</li></ol></div><div><h5>Expected result</h5><p>Each phone shows only results from its own photo. No photo or result from the other user appears.</p></div></div>
+              </li>
             </ol>
           </details>
           <details class="tp-row">
             <summary><span class="tp-name">Subscription</span><span class="tp-count">4 cases · 3 High</span></summary>
             <ol class="tc-list">
               <li>
-                <div class="tc-top"><span class="tc-id">TC_32</span><b>Buy a subscription</b><span class="pill warn">High</span></div>
+                <div class="tc-top"><span class="tc-id">TC_33</span><b>Buy a subscription</b><span class="pill warn">High</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Test account, not subscribed</p></div><div><h5>Steps</h5><ol><li>Open the subscription screen</li><li>Choose a plan and confirm with the test card</li><li>Go back to Home</li></ol></div><div><h5>Expected result</h5><p>Premium is active right away and ads are gone. Price and period match the store dialog.</p></div></div>
               </li>
               <li>
-                <div class="tc-top"><span class="tc-id">TC_33</span><b>Cancel the payment dialog</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-top"><span class="tc-id">TC_34</span><b>Cancel the payment dialog</b><span class="pill neutral">Medium</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Test account, not subscribed</p></div><div><h5>Steps</h5><ol><li>Choose a plan</li><li>Close the store dialog</li></ol></div><div><h5>Expected result</h5><p>No charge and premium stays off. The user can try again.</p></div></div>
               </li>
               <li>
-                <div class="tc-top"><span class="tc-id">TC_34</span><b>Lose the network during payment</b><span class="pill warn">High</span></div>
+                <div class="tc-top"><span class="tc-id">TC_35</span><b>Lose the network during payment</b><span class="pill warn">High</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Test account, not subscribed</p></div><div><h5>Steps</h5><ol><li>Choose a plan and confirm</li><li>Turn off the network right away</li><li>Turn it back on and reopen the app</li></ol></div><div><h5>Expected result</h5><p>Charged once at most. If the payment went through, premium is active after reopening.</p></div></div>
               </li>
               <li>
-                <div class="tc-top"><span class="tc-id">TC_35</span><b>Restore a purchase</b><span class="pill warn">High</span></div>
+                <div class="tc-top"><span class="tc-id">TC_36</span><b>Restore a purchase</b><span class="pill warn">High</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Account with an active subscription. App reinstalled.</p></div><div><h5>Steps</h5><ol><li>Open the subscription screen</li><li>Tap Restore</li></ol></div><div><h5>Expected result</h5><p>Premium is active again without a new charge.</p></div></div>
               </li>
             </ol>
@@ -1339,11 +1362,11 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <summary><span class="tp-name">Event tracking</span><span class="tp-count">2 cases · 1 High</span></summary>
             <ol class="tc-list">
               <li>
-                <div class="tc-top"><span class="tc-id">TC_36</span><b>First open events are in order</b><span class="pill warn">High</span></div>
+                <div class="tc-top"><span class="tc-id">TC_37</span><b>First open events are in order</b><span class="pill warn">High</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Clear app data. Log viewer open. Event spec ready.</p></div><div><h5>Steps</h5><ol><li>Go from splash to Home</li><li>Export the log</li><li>Compare it with the event spec</li></ol></div><div><h5>Expected result</h5><p>Every screen has its event, in the right order, with no missing or duplicate event.</p></div></div>
               </li>
               <li>
-                <div class="tc-top"><span class="tc-id">TC_37</span><b>Event parameters are correct</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-top"><span class="tc-id">TC_38</span><b>Event parameters are correct</b><span class="pill neutral">Medium</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Log viewer open. Event spec ready.</p></div><div><h5>Steps</h5><ol><li>Open the AI photo screen</li><li>Generate one result</li><li>Check the parameters of each event</li></ol></div><div><h5>Expected result</h5><p>Names, value types and values match the spec. No parameter is empty.</p></div></div>
               </li>
             </ol>
@@ -1352,15 +1375,15 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
             <summary><span class="tp-name">Performance and devices</span><span class="tp-count">3 cases · 2 High</span></summary>
             <ol class="tc-list">
               <li>
-                <div class="tc-top"><span class="tc-id">TC_38</span><b>Cold start on a low-end phone</b><span class="pill warn">High</span></div>
+                <div class="tc-top"><span class="tc-id">TC_39</span><b>Cold start on a low-end phone</b><span class="pill warn">High</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Phone with 2 GB RAM. App closed.</p></div><div><h5>Steps</h5><ol><li>Open the app and measure the time to the first screen</li><li>Repeat 5 times and take the average</li></ol></div><div><h5>Expected result</h5><p>Average is 5 s or less (assumed target). No ANR.</p></div></div>
               </li>
               <li>
-                <div class="tc-top"><span class="tc-id">TC_39</span><b>Use the app for 15 minutes on a low-end phone</b><span class="pill warn">High</span></div>
+                <div class="tc-top"><span class="tc-id">TC_40</span><b>Use the app for 15 minutes on a low-end phone</b><span class="pill warn">High</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>Phones with 2 GB and 4 GB RAM</p></div><div><h5>Steps</h5><ol><li>Repeat: choose a photo, generate, save</li><li>Record memory and FPS</li><li>Continue for 15 minutes</li></ol></div><div><h5>Expected result</h5><p>No crash or ANR. Memory does not keep growing after each round.</p></div></div>
               </li>
               <li>
-                <div class="tc-top"><span class="tc-id">TC_40</span><b>Small and large screens</b><span class="pill neutral">Medium</span></div>
+                <div class="tc-top"><span class="tc-id">TC_41</span><b>Small and large screens</b><span class="pill neutral">Medium</span></div>
                 <div class="tc-grid"><div><h5>Pre-condition</h5><p>One small phone and one large phone. Largest font size.</p></div><div><h5>Steps</h5><ol><li>Open each main screen</li><li>Check text, buttons and ads</li></ol></div><div><h5>Expected result</h5><p>No text is cut off. Buttons are not covered by ads or the navigation bar.</p></div></div>
               </li>
             </ol>
@@ -1381,7 +1404,7 @@ footer .wrap { padding-block: 26px 40px; font-family: var(--f-mono); font-size: 
         <table>
           <thead><tr><th>Area</th><th>What I do</th><th>Evidence</th></tr></thead>
           <tbody>
-            <tr><td>Test design &amp; risk analysis</td><td>Requirement analysis, risk-based testing, edge cases, regression scope</td><td><a href="#cs-02">CS-02 · 12-case session</a><br><a href="#cs-04">CS-04 · AI input check</a></td></tr>
+            <tr><td>Test design &amp; risk analysis</td><td>Requirement analysis, risk-based testing, edge cases, regression scope</td><td><a href="#test-plan">Test plan · 41 test cases</a><br><a href="#cs-02">CS-02 · 12-case session</a><br><a href="#cs-04">CS-04 · AI input check</a></td></tr>
             <tr><td>Mobile &amp; functional QC</td><td>Android and iOS, UI, state transitions, ads, in-app purchases, multi-device</td><td><a href="#cs-03">CS-03 · bug + recording</a></td></tr>
             <tr><td>Debugging &amp; analytics</td><td>ADB, logcat, Unity Console, Firebase, AppsFlyer, event validation</td><td><a href="#cs-01">CS-01 · QC Tools</a></td></tr>
             <tr><td>QC tooling &amp; AI-assisted testing</td><td>Python and ADB tooling, agent workflows, result review, reporting</td><td><a href="tracking-demo/index.html">Demo · validator + 20 tests</a></td></tr>
